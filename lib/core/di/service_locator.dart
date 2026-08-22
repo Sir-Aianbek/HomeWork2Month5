@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:talker_dio_logger/talker_dio_logger.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
@@ -15,6 +16,11 @@ Future<void> setupServiceLocator() async {
 
 @module
 abstract class AppModule {
+  @preResolve
+  @singleton
+  Future<SharedPreferences> get sharedPreferences =>
+      SharedPreferences.getInstance();
+
   @singleton
   Talker get talker => TalkerFlutter.init();
 

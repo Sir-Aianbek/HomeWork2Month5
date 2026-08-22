@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:news_app/core/di/service_locator.dart';
-import 'package:news_app/features/news/presentation/news_page.dart';
+import 'package:news_app/features/splash/splash_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -8,9 +8,20 @@ Future<void> main() async {
   await setupServiceLocator();
 
   runApp(
-    const MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: NewsPage(),
-    ),
+    const MyApp(),
   );
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: const SplashPage(),
+    );
+  }
 }
